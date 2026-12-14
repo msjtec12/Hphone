@@ -14,7 +14,7 @@ export function HeroSection() {
   return (
     <section
       id="topo"
-      className="relative overflow-hidden bg-[#0D0D0D] pt-28 pb-20 sm:pt-36 sm:pb-28 lg:pt-40 lg:pb-32"
+      className="relative overflow-hidden bg-[#0D0D0D] pt-32 pb-20 sm:pt-36 sm:pb-28 lg:pt-40 lg:pb-32"
     >
       {/* Iluminação ambiente dourada sutil */}
       <div

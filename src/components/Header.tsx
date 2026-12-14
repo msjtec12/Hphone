@@ -32,7 +32,7 @@ export function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-[#D4AF37]/15 bg-[#0D0D0D]/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-24 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a
           href="#topo"
           className="rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
