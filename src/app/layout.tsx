@@ -26,6 +26,7 @@ export const metadata: Metadata = {
       "Venda de iPhones novos e seminovos certificados, assistência técnica especializada e acessórios selecionados em Ribeirão Preto - SP.",
     locale: "pt_BR",
     type: "website",
+    images: ["/images/logo-hphone.jpg"],
   },
 };
 

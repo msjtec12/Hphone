@@ -112,7 +112,7 @@ export function LocalizacaoFooter() {
 
         {/* Barra Inferior do Rodapé */}
         <div className="mt-14 flex flex-col items-start justify-between gap-6 border-t border-white/[0.08] pt-8 sm:flex-row sm:items-center">
-          <BrandLogo compact />
+          <BrandLogo variant="crest" />
 
           <nav
             aria-label="Links rápidos do rodapé"
