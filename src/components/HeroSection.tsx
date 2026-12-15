@@ -2,11 +2,14 @@
 
 import React, { useState } from "react";
 import { ArrowDownRight, CalendarCheck2, ShieldCheck } from "lucide-react";
+import { PhoneView } from "@/components/PhoneView";
+import { IPHONE_MODELS } from "@/data/catalog";
 import { buildWhatsAppUrl } from "@/lib/store-config";
 
 export function HeroSection() {
   const [heroImageError, setHeroImageError] = useState(false);
 
+  const featured = IPHONE_MODELS[0];
   const evaluationUrl = buildWhatsAppUrl(
     "Olá, H PHONE! Gostaria de agendar uma avaliação técnica para o meu iPhone."
   );
@@ -88,6 +91,7 @@ export function HeroSection() {
                 className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_25%,rgba(212,175,55,0.16),transparent_60%)]"
               />
 
+              <PhoneView model={featured} color={featured.colors[0]} hero>
               {!heroImageError ? (
                 <img
                   src="/images/hero-iphone-luxury.jpg"
@@ -107,6 +111,8 @@ export function HeroSection() {
                   </div>
                 </div>
               )}
+
+              </PhoneView>
 
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.07] bg-[#141414]/90 px-5 py-3.5 backdrop-blur-md">
                 <span className="text-xs font-medium text-white">
