@@ -9,6 +9,7 @@ import {
   type IphoneModel,
 } from "@/data/catalog";
 import { buildWhatsAppUrl } from "@/lib/store-config";
+import { PhoneView } from "@/components/PhoneView";
 import { IphoneStudioRender } from "@/components/IphoneStudioRender";
 import { Reveal } from "@/components/Reveal";
 
@@ -51,11 +52,9 @@ function IphoneShowcaseCard({ model }: { model: IphoneModel }) {
         </div>
 
         {/* Render de estúdio */}
-        <IphoneStudioRender
-          color={activeColor}
-          cameraLayout={model.cameraLayout}
-          modelName={model.name}
-        />
+        <PhoneView model={model} color={activeColor}>
+          <IphoneStudioRender color={activeColor} cameraLayout={model.cameraLayout} modelName={model.name} />
+        </PhoneView>
 
         {/* Título e especificações */}
         <div className="mt-5">

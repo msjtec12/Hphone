@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { BatteryCharging, Camera, RotateCcw, Smartphone } from "lucide-react";
+import { usePhoneViews } from "./PhoneView";
 import { buildWhatsAppUrl } from "@/lib/store-config";
 import type { createPhoneScene } from "./phone-scene";
 
@@ -15,6 +16,8 @@ const start = parts[0].angle;
 type Model = ReturnType<typeof createPhoneScene>;
 
 export function PhonePilot() {
+  const view = usePhoneViews();
+  const pilotId = "repair-pilot";
   const [status, setStatus] = useState<"idle" | "loading" | "ready" | "fallback">("idle");
   const [active, setActive] = useState(0);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -23,7 +26,8 @@ export function PhonePilot() {
   const model = useRef<Model | null>(null);
   const angle = useRef(start);
   const drag = useRef<{ id: number; x: number; y: number; base: number; horizontal: boolean } | null>(null);
-  const requested = status !== "idle";
+  const requested = view.current === pilotId;
+  const mode = requested ? status : "idle";
   const part = parts[active];
   const quote = buildWhatsAppUrl("Olá, H PHONE! Gostaria de avaliar " + ["a tela", "a câmera", "a bateria"][active] + " do meu aparelho.");
   function paint() {
@@ -46,7 +50,7 @@ export function PhonePilot() {
     let scene: Model | undefined;
     import("./phone-scene").then(({ createPhoneScene }) => {
       if (cancelled) return;
-      scene = createPhoneScene(target, () => setStatus("fallback"));
+      scene = createPhoneScene(target, { layout: "pro-triple", wide: true, hasNotch: false, markers: true }, () => setStatus("fallback"));
       model.current = scene;
       observer = new ResizeObserver(paint);
       observer.observe(box);
@@ -62,7 +66,7 @@ export function PhonePilot() {
     paint();
   }
   function onDown(e: PointerEvent<HTMLDivElement>) {
-    if (status !== "ready" || !e.isPrimary || e.button !== 0 || (e.target as HTMLElement).closest("button")) return;
+    if (mode !== "ready" || !e.isPrimary || e.button !== 0 || (e.target as HTMLElement).closest("button")) return;
     drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, base: angle.current, horizontal: false };
   }
   function onMove(e: PointerEvent<HTMLDivElement>) {
@@ -82,7 +86,7 @@ export function PhonePilot() {
     if (drag.current?.id === e.pointerId) drag.current = null;
   }
   return (
-    <section id="explore-3d" aria-labelledby="explore-heading" className="border-y border-white/10 bg-[#101014] py-14 sm:py-20">
+    <section id="reparos-3d" aria-labelledby="explore-heading" className="border-y border-white/10 bg-[#101014] py-14 sm:py-20">
       <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16">
         <div>
           <p className="text-sm font-medium uppercase tracking-[.24em] text-[#E5CA8D]">Laboratório H Phone RP</p>
@@ -105,18 +109,18 @@ export function PhonePilot() {
         <div className="overflow-hidden rounded-3xl border border-[#D4AF37]/25 bg-[#17171c]">
           <div ref={surface} className="relative h-[340px] touch-pan-y select-none overflow-hidden bg-[radial-gradient(ellipse_at_55%_46%,#3a332b_0%,#181a22_52%,#101014_85%)] sm:h-[410px]"
             onPointerDown={onDown} onPointerMove={onMove} onPointerUp={clearDrag} onPointerCancel={clearDrag} onLostPointerCapture={e => { if (e.target === e.currentTarget) clearDrag(e); }}>
-            {status !== "ready" && (
+            {mode !== "ready" && (
               <div className="absolute inset-0 z-10 grid place-items-center">
                 <div className="grid justify-items-center gap-4 px-4 text-center">
                   <div aria-hidden="true" className="h-36 w-20 -rotate-12 rounded-[22px] border-2 border-[#c5aa6e] bg-gradient-to-br from-[#323c55] to-[#0f101b] shadow-[0_16px_44px_#0009]" />
-                  {status === "idle" ? (
-                    <button type="button" className={controls + " border-[#D4AF37] bg-[#17171c] text-[#F3E5AB]"} onClick={() => setStatus("loading")}>Explore em 3D</button>
-                  ) : <p role="status" className="max-w-xs text-sm text-zinc-200">{status === "loading" ? "Carregando o modelo…" : "3D indisponível neste aparelho. Os serviços continuam disponíveis nos botões."}</p>}
+                  {mode === "idle" ? (
+                    <button type="button" className={controls + " border-[#D4AF37] bg-[#17171c] text-[#F3E5AB]"} onClick={() => {setStatus("loading");view.open(pilotId);}}>Explore em 3D</button>
+                  ) : <p role="status" className="max-w-xs text-sm text-zinc-200">{mode === "loading" ? "Carregando o modelo…" : "3D indisponível neste aparelho. Os serviços continuam disponíveis nos botões."}</p>}
                 </div>
               </div>
             )}
             {requested && <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 h-full w-full cursor-grab active:cursor-grabbing" />}
-            <div className={status === "ready" ? "pointer-events-none absolute inset-0" : "hidden"}>
+            <div className={mode === "ready" ? "pointer-events-none absolute inset-0" : "hidden"}>
               {parts.map(({title, icon: Icon}, i) => (
                 <button key={title} ref={el=>{hot.current[i]=el;}} hidden type="button" aria-label={"Explorar " + title.toLowerCase()} onClick={() => choose(i)}
                   className="pointer-events-auto absolute h-11 w-11 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#F3E5AB] bg-[#151217] text-[#F3E5AB] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
@@ -126,8 +130,8 @@ export function PhonePilot() {
             </div>
           </div>
           <div className="flex min-h-[64px] flex-wrap items-center justify-between gap-2 border-t border-white/10 px-4 py-2 text-sm text-zinc-300">
-            <span>{status === "ready" ? "Arraste para girar · Modelo ilustrativo" : "Modelo ilustrativo · 3D sob demanda"}</span>
-            {status === "ready" && <button type="button" className={controls + " gap-2 border-zinc-600 text-white"} onClick={() => choose(0)}><RotateCcw size={16} aria-hidden="true" /> Voltar à frente</button>}
+            <span>{mode === "ready" ? "Arraste para girar · Modelo ilustrativo" : "Modelo ilustrativo · 3D sob demanda"}</span>
+            {mode === "ready" && <button type="button" className={controls + " gap-2 border-zinc-600 text-white"} onClick={() => choose(0)}><RotateCcw size={16} aria-hidden="true" /> Voltar à frente</button>}
           </div>
         </div>
       </div>
