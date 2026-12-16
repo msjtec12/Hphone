@@ -59,3 +59,26 @@
     box-shadow: 0 18px 42px -22px rgba(212, 175, 55, 0.28);
   }
 }
+
+.cinematic-progress > div {
+  transform: scaleX(var(--cinematic-progress, 0));
+}
+
+@media (min-width: 1024px) and (min-height: 750px) and (prefers-reduced-motion: no-preference) {
+  .cinematic-hero[data-cinematic="scroll"] {
+    min-height: 148svh;
+  }
+
+  .cinematic-stage {
+    min-height: 100svh;
+  }
+
+  .cinematic-hero[data-cinematic="scroll"] .cinematic-stage {
+    position: sticky;
+    top: 0;
+  }
+
+  .cinematic-hero[data-cinematic="scroll"] .cinematic-card {
+    transform: perspective(1200px) rotateY(var(--cinematic-tilt, 0deg));
+  }
+}
