@@ -1,4 +1,4 @@
-export type CatalogCategory = "todos" | "linha-16" | "linha-15" | "seminovos";
+export type CatalogCategory = "todos" | "linha-17" | "linha-16" | "linha-15" | "seminovos";
 
 export type CameraLayout = "pro-triple" | "vertical-dual" | "diagonal-dual";
 
@@ -18,6 +18,8 @@ export interface IphoneModel {
   cameraLayout: CameraLayout;
   capacities: string[];
   colors: IphoneColorOption[];
+  demoVideo?: string;
+  demoVideosByColor?: Record<string, string>;
 }
 
 export interface RepairService {
@@ -44,12 +46,29 @@ export interface CredibilityPillar {
 
 export const CATALOG_FILTERS: { id: CatalogCategory; label: string }[] = [
   { id: "todos", label: "Todos" },
+  { id: "linha-17", label: "Linha 17 Pro" },
   { id: "linha-16", label: "Linha 16 / 16 Pro" },
   { id: "linha-15", label: "Linha 15 / 15 Pro" },
   { id: "seminovos", label: "Seminovos Certificados" },
 ];
 
 export const IPHONE_MODELS: IphoneModel[] = [
+  {
+    id: "iphone-17-pro-max",
+    name: "iPhone 17 Pro Max",
+    subtitle: "Alumínio Unibody • Módulo Pro • Chip A19 Pro",
+    category: "linha-17",
+    conditionType: "sealed",
+    badge: "Lacrado • Garantia Apple",
+    cameraLayout: "pro-triple",
+    capacities: ["256GB", "512GB", "1TB"],
+    demoVideo: "/videos/iphone-17-pro-laranja.mp4",
+    colors: [
+      { name: "Laranja Cósmico", hex: "#C96839", frameHex: "#9F4D26" },
+      { name: "Prateado", hex: "#E4E5E7", frameHex: "#C0C2C5" },
+      { name: "Azul-profundo", hex: "#28354A", frameHex: "#1B2433" },
+    ],
+  },
   {
     id: "iphone-16-pro-max",
     name: "iPhone 16 Pro Max",
@@ -59,9 +78,10 @@ export const IPHONE_MODELS: IphoneModel[] = [
     badge: "Lacrado • Garantia Apple",
     cameraLayout: "pro-triple",
     capacities: ["256GB", "512GB", "1TB"],
+    demoVideo: "/videos/iphone-16-pro-titanio.mp4",
     colors: [
-      { name: "Titânio Deserto", hex: "#C5AD96", frameHex: "#A88F78" },
       { name: "Titânio Natural", hex: "#9A968E", frameHex: "#7D7971" },
+      { name: "Titânio Deserto", hex: "#C5AD96", frameHex: "#A88F78" },
       { name: "Titânio Branco", hex: "#EAEAE6", frameHex: "#CBCBC6" },
       { name: "Titânio Preto", hex: "#2B2B2D", frameHex: "#1B1B1D" },
     ],
@@ -75,6 +95,7 @@ export const IPHONE_MODELS: IphoneModel[] = [
     badge: "Lacrado • Garantia Apple",
     cameraLayout: "pro-triple",
     capacities: ["128GB", "256GB", "512GB", "1TB"],
+    demoVideo: "/videos/iphone-16-pro-titanio.mp4",
     colors: [
       { name: "Titânio Natural", hex: "#9A968E", frameHex: "#7D7971" },
       { name: "Titânio Deserto", hex: "#C5AD96", frameHex: "#A88F78" },
@@ -108,9 +129,10 @@ export const IPHONE_MODELS: IphoneModel[] = [
     badge: "Lacrado • Garantia Apple",
     cameraLayout: "pro-triple",
     capacities: ["256GB", "512GB", "1TB"],
+    demoVideo: "/videos/iphone-15-pro-titanio.mp4",
     colors: [
-      { name: "Titânio Preto", hex: "#2A2A2C", frameHex: "#1B1B1D" },
       { name: "Titânio Natural", hex: "#9A968E", frameHex: "#7D7971" },
+      { name: "Titânio Preto", hex: "#2A2A2C", frameHex: "#1B1B1D" },
       { name: "Titânio Azul", hex: "#394452", frameHex: "#27303B" },
       { name: "Titânio Branco", hex: "#E8E8E3", frameHex: "#CACAC4" },
     ],
@@ -141,6 +163,7 @@ export const IPHONE_MODELS: IphoneModel[] = [
     badge: "Seminovo • Bateria 95%+",
     cameraLayout: "pro-triple",
     capacities: ["128GB", "256GB", "512GB"],
+    demoVideo: "/videos/iphone-15-pro-titanio.mp4",
     colors: [
       { name: "Titânio Natural", hex: "#9A968E", frameHex: "#7D7971" },
       { name: "Titânio Preto", hex: "#2A2A2C", frameHex: "#1B1B1D" },
@@ -156,10 +179,14 @@ export const IPHONE_MODELS: IphoneModel[] = [
     badge: "Seminovo • Bateria 95%+",
     cameraLayout: "pro-triple",
     capacities: ["128GB", "256GB", "512GB"],
+    demoVideo: "/videos/iphone-14-pro-max-roxo.mp4",
+    demoVideosByColor: {
+      Dourado: "/videos/iphone-pro-dourado.mp4",
+    },
     colors: [
-      { name: "Preto-espacial", hex: "#262527", frameHex: "#181719" },
       { name: "Roxo-profundo", hex: "#4B4254", frameHex: "#362F3D" },
       { name: "Dourado", hex: "#E7D9B9", frameHex: "#C7B58E" },
+      { name: "Preto-espacial", hex: "#262527", frameHex: "#181719" },
       { name: "Prateado", hex: "#E4E5E7", frameHex: "#C5C7CA" },
     ],
   },

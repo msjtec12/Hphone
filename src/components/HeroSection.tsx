@@ -2,16 +2,12 @@
 
 import React from "react";
 import { ArrowDownRight, CalendarCheck2, ShieldCheck } from "lucide-react";
-import { PhoneView } from "@/components/PhoneView";
-import { IPHONE_MODELS } from "@/data/catalog";
 import { buildWhatsAppUrl } from "@/lib/store-config";
 import { useCinematicHero } from "./useCinematicHero";
 
 export function HeroSection() {
   const cinema = useCinematicHero();
 
-  const featured = IPHONE_MODELS[0];
-  const desert = featured.colors.find((color) => color.name === "Titânio Deserto") ?? featured.colors[0];
   const evaluationUrl = buildWhatsAppUrl(
     "Olá, H PHONE! Gostaria de agendar uma avaliação técnica para o meu iPhone."
   );
@@ -96,46 +92,45 @@ export function HeroSection() {
                   className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_25%,rgba(212,175,55,0.16),transparent_60%)]"
                 />
 
-                <PhoneView model={featured} color={desert} hero>
-                  <div className="relative aspect-[9/8] w-full bg-[#e8e5e1]">
-                    <picture className="absolute inset-0">
-                      <source srcSet="/images/hphone-titanio-deserto-poster.webp" type="image/webp" />
-                      <img
-                        src="/images/hero-iphone-luxury.jpg"
-                        alt="Render digital de um iPhone 16 Pro Max em Titânio Deserto"
-                        width={900}
-                        height={800}
-                        fetchPriority="high"
-                        className="h-full w-full object-cover"
-                      />
-                    </picture>
-                    <video
-                      id="filme-hero"
-                      ref={cinema.video}
-                      muted
-                      playsInline
-                      preload={cinema.scrub ? "auto" : "none"}
-                      disablePictureInPicture
-                      aria-hidden="true"
-                      data-frame={cinema.ready ? "ready" : "poster"}
-                      onLoadedData={cinema.onReady}
-                      onSeeked={cinema.onReady}
-                      onPlay={cinema.onPlay}
-                      onPause={cinema.onPause}
-                      onEnded={cinema.onPause}
-                      onError={cinema.onError}
-                      className="pointer-events-none absolute inset-0 h-full w-full object-cover data-[frame=poster]:invisible"
+                <div className="relative aspect-[16/10] w-full bg-[#0D0D0D]">
+                  <picture className="absolute inset-0">
+                    <source srcSet="/images/hphone-titanio-deserto-poster.webp" type="image/webp" />
+                    <img
+                      src="/images/hero-iphone-luxury.jpg"
+                      alt="Coleção de iPhones H PHONE em acabamento titânio sob iluminação de estúdio"
+                      width={900}
+                      height={800}
+                      fetchPriority="high"
+                      className="h-full w-full object-cover"
                     />
-                  </div>
-                </PhoneView>
+                  </picture>
+                  <video
+                    id="filme-hero"
+                    ref={cinema.video}
+                    autoPlay={cinema.autoplay}
+                    loop
+                    muted
+                    playsInline
+                    preload={cinema.autoplay ? "auto" : "none"}
+                    disablePictureInPicture
+                    aria-hidden="true"
+                    data-frame={cinema.ready ? "ready" : "poster"}
+                    onLoadedData={cinema.onReady}
+                    onCanPlay={cinema.onReady}
+                    onPlay={cinema.onPlay}
+                    onPause={cinema.onPause}
+                    onError={cinema.onError}
+                    className="pointer-events-none absolute inset-0 h-full w-full object-cover data-[frame=poster]:invisible"
+                  />
+                </div>
 
                 <div aria-hidden="true" className="cinematic-progress h-px bg-[#c29a5b]/30">
                   <div className="h-full origin-left bg-[#edc984]" />
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-2.5 sm:px-5">
                   <div>
-                    <p className="text-sm font-semibold text-white">iPhone 16 Pro Max</p>
-                    <p className="mt-0.5 text-[11px] text-zinc-400">Titânio Deserto · Render digital 360°</p>
+                    <p className="text-sm font-semibold text-white">Curadoria H PHONE</p>
+                    <p className="mt-0.5 text-[11px] text-zinc-400">Lacrados &amp; Seminovos · Tour cinematográfico</p>
                   </div>
                   {!cinema.failed && (
                     <button
