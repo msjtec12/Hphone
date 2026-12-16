@@ -18,8 +18,6 @@ export interface IphoneModel {
   cameraLayout: CameraLayout;
   capacities: string[];
   colors: IphoneColorOption[];
-  demoVideo?: string;
-  demoVideosByColor?: Record<string, string>;
 }
 
 export interface RepairService {
@@ -62,7 +60,6 @@ export const IPHONE_MODELS: IphoneModel[] = [
     badge: "Lacrado • Garantia Apple",
     cameraLayout: "pro-triple",
     capacities: ["256GB", "512GB", "1TB"],
-    demoVideo: "/videos/iphone-17-pro-laranja.mp4",
     colors: [
       { name: "Laranja Cósmico", hex: "#C96839", frameHex: "#9F4D26" },
       { name: "Prateado", hex: "#E4E5E7", frameHex: "#C0C2C5" },
@@ -78,7 +75,6 @@ export const IPHONE_MODELS: IphoneModel[] = [
     badge: "Lacrado • Garantia Apple",
     cameraLayout: "pro-triple",
     capacities: ["256GB", "512GB", "1TB"],
-    demoVideo: "/videos/iphone-16-pro-titanio.mp4",
     colors: [
       { name: "Titânio Natural", hex: "#9A968E", frameHex: "#7D7971" },
       { name: "Titânio Deserto", hex: "#C5AD96", frameHex: "#A88F78" },
@@ -95,7 +91,6 @@ export const IPHONE_MODELS: IphoneModel[] = [
     badge: "Lacrado • Garantia Apple",
     cameraLayout: "pro-triple",
     capacities: ["128GB", "256GB", "512GB", "1TB"],
-    demoVideo: "/videos/iphone-16-pro-titanio.mp4",
     colors: [
       { name: "Titânio Natural", hex: "#9A968E", frameHex: "#7D7971" },
       { name: "Titânio Deserto", hex: "#C5AD96", frameHex: "#A88F78" },
@@ -129,7 +124,6 @@ export const IPHONE_MODELS: IphoneModel[] = [
     badge: "Lacrado • Garantia Apple",
     cameraLayout: "pro-triple",
     capacities: ["256GB", "512GB", "1TB"],
-    demoVideo: "/videos/iphone-15-pro-titanio.mp4",
     colors: [
       { name: "Titânio Natural", hex: "#9A968E", frameHex: "#7D7971" },
       { name: "Titânio Preto", hex: "#2A2A2C", frameHex: "#1B1B1D" },
@@ -163,7 +157,6 @@ export const IPHONE_MODELS: IphoneModel[] = [
     badge: "Seminovo • Bateria 95%+",
     cameraLayout: "pro-triple",
     capacities: ["128GB", "256GB", "512GB"],
-    demoVideo: "/videos/iphone-15-pro-titanio.mp4",
     colors: [
       { name: "Titânio Natural", hex: "#9A968E", frameHex: "#7D7971" },
       { name: "Titânio Preto", hex: "#2A2A2C", frameHex: "#1B1B1D" },
@@ -179,10 +172,6 @@ export const IPHONE_MODELS: IphoneModel[] = [
     badge: "Seminovo • Bateria 95%+",
     cameraLayout: "pro-triple",
     capacities: ["128GB", "256GB", "512GB"],
-    demoVideo: "/videos/iphone-14-pro-max-roxo.mp4",
-    demoVideosByColor: {
-      Dourado: "/videos/iphone-pro-dourado.mp4",
-    },
     colors: [
       { name: "Roxo-profundo", hex: "#4B4254", frameHex: "#362F3D" },
       { name: "Dourado", hex: "#E7D9B9", frameHex: "#C7B58E" },

@@ -9,7 +9,7 @@ import {
   type IphoneModel,
 } from "@/data/catalog";
 import { buildWhatsAppUrl } from "@/lib/store-config";
-import { PhoneShowcaseMedia } from "@/components/PhoneShowcaseMedia";
+import { IphoneStudioRender } from "@/components/IphoneStudioRender";
 import { Reveal } from "@/components/Reveal";
 
 function IphoneShowcaseCard({ model }: { model: IphoneModel }) {
@@ -50,8 +50,12 @@ function IphoneShowcaseCard({ model }: { model: IphoneModel }) {
           </span>
         </div>
 
-        {/* Render / Vídeo de demonstração */}
-        <PhoneShowcaseMedia model={model} color={activeColor} />
+        {/* Render de estúdio */}
+        <IphoneStudioRender
+          color={activeColor}
+          cameraLayout={model.cameraLayout}
+          modelName={model.name}
+        />
 
         {/* Título e especificações */}
         <div className="mt-5">
