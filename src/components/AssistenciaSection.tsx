@@ -11,7 +11,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { REPAIR_SERVICES, TRUST_SEALS, type RepairService } from "@/data/catalog";
-import { buildWhatsAppUrl } from "@/lib/store-config";
+import { HAS_WHATSAPP, buildWhatsAppLink } from "@/lib/store-config";
 import { Reveal } from "@/components/Reveal";
 
 function ServiceIcon({ name }: { name: RepairService["iconName"] }) {
@@ -33,7 +33,7 @@ function ServiceIcon({ name }: { name: RepairService["iconName"] }) {
 export function AssistenciaSection() {
   const [labImageError, setLabImageError] = useState(false);
 
-  const repairQuoteUrl = buildWhatsAppUrl(
+  const repairQuoteUrl = buildWhatsAppLink(
     "Olá, H PHONE! Gostaria de solicitar um orçamento de reparo na assistência técnica especializada."
   );
 
@@ -50,21 +50,23 @@ export function AssistenciaSection() {
               {!labImageError ? (
                 <img
                   src="/images/lab-assistencia.jpg"
-                  alt="Laboratório de assistência técnica especializada Apple da H PHONE"
+                  alt="Imagem ilustrativa de bancada de assistência técnica"
+                  loading="lazy"
+                  decoding="async"
                   className="aspect-[16/11] w-full object-cover object-center"
                   onError={() => setLabImageError(true)}
                 />
               ) : (
                 <div className="flex aspect-[16/11] w-full items-center justify-center bg-gradient-to-br from-[#1C1C1E] to-[#0D0D0D] p-10">
                   <span className="text-xs uppercase tracking-[0.25em] text-[#D4AF37]">
-                    Laboratório Especializado H PHONE
+                    Imagem ilustrativa de assistência
                   </span>
                 </div>
               )}
 
               <div className="border-t border-white/[0.06] bg-[#141414] p-6">
                 <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#D4AF37]">
-                  Padrão de Engenharia
+                  Pontos a confirmar • Imagem ilustrativa
                 </p>
                 <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {TRUST_SEALS.map((seal) => (
@@ -94,9 +96,9 @@ export function AssistenciaSection() {
               Precisão cirúrgica para o seu dispositivo Apple.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
-              Do diagnóstico completo ao micro-reparo em placa, cada atendimento
-              segue protocolos rígidos de bancada para preservar a
-              originalidade e a vedação do seu aparelho.
+              Conheça as opções de assistência técnica para iPhone. A indicação de reparo,
+              tipo de peça, prazo e garantia dependem da avaliação do aparelho e da
+              confirmação do serviço.
             </p>
 
             <ul className="mt-8 space-y-3.5">
@@ -122,14 +124,12 @@ export function AssistenciaSection() {
 
             <div className="mt-8">
               <a
-                href={repairQuoteUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...repairQuoteUrl}
                 data-amostra="true"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-gold-gradient px-7 py-3.5 text-sm font-semibold tracking-wide text-[#0D0D0D] shadow-gold transition-all duration-300 hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F3E5AB]"
               >
                 <MessageCircle className="h-4 w-4" />
-                Solicitar Orçamento de Reparo
+                {HAS_WHATSAPP ? "Solicitar Orçamento de Reparo" : "Informações de Atendimento"}
               </a>
             </div>
           </Reveal>

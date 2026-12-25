@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { SITE_URL, SITE_TITLE, SITE_DESCRIPTION } from "@/lib/seo";
 
 const plusJakarta = localFont({
   src: "./fonts/PlusJakartaSans-latin.woff2",
@@ -11,22 +12,23 @@ const plusJakarta = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "H PHONE | iPhones, Assistência Técnica e Acessórios em Ribeirão Preto",
-  description:
-    "Vitrine digital H PHONE em Ribeirão Preto - SP. iPhones novos lacrados e seminovos certificados, assistência técnica especializada e acessórios selecionados.",
-  keywords: [
-    "H PHONE",
-    "iPhone Ribeirão Preto",
-    "Assistência Técnica Apple Ribeirão Preto",
-    "iPhone seminovo certificado",
-    "Acessórios MagSafe",
-  ],
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "H PHONE | A excelência Apple em cada detalhe",
-    description:
-      "Venda de iPhones novos e seminovos certificados, assistência técnica especializada e acessórios selecionados em Ribeirão Preto - SP.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: "/",
+    siteName: "H PHONE",
     locale: "pt_BR",
     type: "website",
+    images: [{ url: "/images/logo-hphone.jpg", alt: "Logotipo H PHONE" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     images: ["/images/logo-hphone.jpg"],
   },
 };
@@ -39,6 +41,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" className={plusJakarta.variable}>
       <body className="min-h-screen bg-[#0D0D0D] font-sans text-white antialiased">
+        <noscript><style>{'.konnexy-reveal { opacity: 1 !important; transform: none !important; }'}</style></noscript>
         {children}
       </body>
     </html>

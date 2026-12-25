@@ -30,11 +30,11 @@ export function DiferenciaisSection() {
               Por que escolher a H PHONE
             </p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-              Confiança construída em cada atendimento.
+              O que conferir antes de escolher.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
-              Mais do que aparelhos, entregamos segurança na procedência,
-              clareza na negociação e suporte técnico próximo em Ribeirão Preto.
+              Avalie a procedência, as condições de compra e a assistência
+              ao escolher um iPhone em Ribeirão Preto.
             </p>
           </div>
         </Reveal>

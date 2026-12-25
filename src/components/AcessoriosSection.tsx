@@ -9,7 +9,7 @@ import {
   Zap,
 } from "lucide-react";
 import { ACCESSORIES, type AccessoryItem } from "@/data/catalog";
-import { buildWhatsAppUrl } from "@/lib/store-config";
+import { HAS_WHATSAPP, buildWhatsAppLink } from "@/lib/store-config";
 import { Reveal } from "@/components/Reveal";
 
 function AccessoryIcon({ name }: { name: AccessoryItem["iconName"] }) {
@@ -31,7 +31,7 @@ function AccessoryIcon({ name }: { name: AccessoryItem["iconName"] }) {
 }
 
 export function AcessoriosSection() {
-  const catalogUrl = buildWhatsAppUrl(
+  const catalogUrl = buildWhatsAppLink(
     "Olá, H PHONE! Gostaria de ver o catálogo completo de acessórios premium disponíveis."
   );
 
@@ -51,20 +51,18 @@ export function AcessoriosSection() {
                 Proteção e ecossistema à altura do seu iPhone.
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
-                Seleção criteriosa de acessórios originais e homologados para
-                elevar proteção, recarga e conectividade no dia a dia.
+                Vitrine de opções para proteção, recarga e conectividade no dia a dia.
+                Confirme compatibilidade, procedência e disponibilidade antes da compra.
               </p>
             </div>
 
             <a
-              href={catalogUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...catalogUrl}
               data-amostra="true"
               className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-[#D4AF37]/40 bg-[#1C1C1E] px-6 py-3 text-xs font-semibold tracking-wide text-[#F3E5AB] transition-all duration-300 hover:border-[#D4AF37] hover:bg-gold-gradient hover:text-[#0D0D0D] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
             >
               <MessageCircle className="h-4 w-4" />
-              Ver Catálogo de Acessórios
+              {HAS_WHATSAPP ? "Ver Catálogo de Acessórios" : "Consultar Atendimento"}
             </a>
           </div>
         </Reveal>
@@ -93,15 +91,13 @@ export function AcessoriosSection() {
 
                 <div className="mt-6 border-t border-white/[0.06] pt-4">
                   <a
-                    href={buildWhatsAppUrl(
+                    {...buildWhatsAppLink(
                       `Olá, H PHONE! Gostaria de consultar opções disponíveis de *${item.title}*.`
                     )}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     data-amostra="true"
                     className="inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-[#D4AF37] transition-colors hover:text-[#F3E5AB]"
                   >
-                    Consultar no WhatsApp
+                    {HAS_WHATSAPP ? "Consultar no WhatsApp" : "Informações de Atendimento"}
                     <span aria-hidden="true">-&gt;</span>
                   </a>
                 </div>

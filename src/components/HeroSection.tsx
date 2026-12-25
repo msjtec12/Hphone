@@ -2,13 +2,13 @@
 
 import React from "react";
 import { ArrowDownRight, CalendarCheck2, ShieldCheck } from "lucide-react";
-import { buildWhatsAppUrl } from "@/lib/store-config";
+import { HAS_WHATSAPP, buildWhatsAppLink } from "@/lib/store-config";
 import { useCinematicHero } from "./useCinematicHero";
 
 export function HeroSection() {
   const cinema = useCinematicHero();
 
-  const evaluationUrl = buildWhatsAppUrl(
+  const evaluationUrl = buildWhatsAppLink(
     "Olá, H PHONE! Gostaria de agendar uma avaliação técnica para o meu iPhone."
   );
 
@@ -46,8 +46,8 @@ export function HeroSection() {
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-relaxed text-[#A1A1AA] sm:text-lg">
-              Venda de iPhones novos e seminovos certificados, assistência técnica
-              especializada e acessórios selecionados em Ribeirão Preto.
+              Vitrine de iPhones novos e seminovos, assistência técnica
+              e acessórios em Ribeirão Preto. Imagens ilustrativas e disponibilidade a confirmar.
             </p>
 
             <div className="mt-9 flex flex-col gap-3.5 sm:flex-row sm:items-center">
@@ -60,25 +60,23 @@ export function HeroSection() {
               </a>
 
               <a
-                href={evaluationUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...evaluationUrl}
                 data-amostra="true"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-[#D4AF37]/30 bg-[#141414] px-7 py-3.5 text-sm font-medium tracking-wide text-white transition-all duration-300 hover:border-[#D4AF37]/70 hover:bg-[#1C1C1E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
               >
                 <CalendarCheck2 className="h-4 w-4 text-[#D4AF37]" />
-                Agendar Avaliação Técnica
+                {HAS_WHATSAPP ? "Agendar Avaliação Técnica" : "Informações de Atendimento"}
               </a>
             </div>
 
             <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/[0.07] pt-6 text-xs tracking-wide text-[#A1A1AA]">
               <span className="inline-flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 text-[#D4AF37]" />
-                Procedência e IMEI verificados
+                Procedência e IMEI a conferir
               </span>
               <span className="inline-flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF37]/70" />
-                Atendimento exclusivo com hora marcada
+                Atendimento a confirmar
               </span>
             </div>
           </div>
@@ -97,7 +95,7 @@ export function HeroSection() {
                     <source srcSet="/images/hphone-titanio-deserto-poster.webp" type="image/webp" />
                     <img
                       src="/images/hero-iphone-luxury.jpg"
-                      alt="Coleção de iPhones H PHONE em acabamento titânio sob iluminação de estúdio"
+                      alt="Imagem ilustrativa de iPhone em acabamento titânio sob iluminação de estúdio"
                       width={900}
                       height={800}
                       fetchPriority="high"
@@ -130,7 +128,7 @@ export function HeroSection() {
                 <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-2.5 sm:px-5">
                   <div>
                     <p className="text-sm font-semibold text-white">Curadoria H PHONE</p>
-                    <p className="mt-0.5 text-[11px] text-zinc-400">Lacrados &amp; Seminovos · Tour cinematográfico</p>
+                    <p className="mt-0.5 text-[11px] text-zinc-400">Lacrados &amp; Seminovos · Imagem ilustrativa</p>
                   </div>
                   {!cinema.failed && (
                     <button

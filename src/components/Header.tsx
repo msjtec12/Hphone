@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { Menu, MessageCircle, X } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
-import { buildWhatsAppUrl } from "@/lib/store-config";
+import { HAS_WHATSAPP, buildWhatsAppLink } from "@/lib/store-config";
 
 const NAV_LINKS = [
   { href: "#iphones", label: "iPhones" },
@@ -26,7 +26,7 @@ export function Header() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  const specialistUrl = buildWhatsAppUrl(
+  const specialistUrl = buildWhatsAppLink(
     "Olá, H PHONE! Gostaria de falar com um especialista."
   );
 
@@ -58,14 +58,12 @@ export function Header() {
 
         <div className="flex items-center gap-3">
           <a
-            href={specialistUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            {...specialistUrl}
             data-amostra="true"
             className="hidden sm:inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/40 bg-[#141414] px-4 py-2 text-xs font-semibold tracking-wide text-[#F3E5AB] transition-all duration-300 hover:border-[#D4AF37] hover:bg-[#D4AF37]/10 hover:shadow-gold-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
           >
             <MessageCircle className="h-3.5 w-3.5 text-[#D4AF37]" />
-            Falar com Especialista
+            {HAS_WHATSAPP ? "Falar com Especialista" : "Informações de Atendimento"}
           </a>
 
           <button
@@ -102,15 +100,13 @@ export function Header() {
               </a>
             ))}
             <a
-              href={specialistUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...specialistUrl}
               data-amostra="true"
               onClick={() => setMenuOpen(false)}
               className="mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-gold-gradient px-5 py-3 text-sm font-semibold text-[#0D0D0D] transition-opacity hover:opacity-95"
             >
               <MessageCircle className="h-4 w-4" />
-              Falar com Especialista
+              {HAS_WHATSAPP ? "Falar com Especialista" : "Informações de Atendimento"}
             </a>
           </nav>
         </div>
