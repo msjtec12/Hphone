@@ -2,19 +2,26 @@ export const STORE_CONFIG = {
   name: "H PHONE",
   tagline: "IPHONES • ASSISTÊNCIA • ACESSÓRIOS",
   city: "Ribeirão Preto - SP",
-  // Dados de amostra: substitua pelo número oficial da loja (DDI + DDD + número)
-  whatsappNumber: "5516999999999",
-  whatsappDisplay: "(16) 99999-9999",
-  // Dados de amostra: substitua pelo Instagram oficial e endereço exato
-  instagramHandle: "@hphone.rp",
-  instagramUrl: "https://instagram.com/hphone.rp",
-  addressLine: "Zona Sul — Ribeirão Preto, SP",
-  addressDetail: "Atendimento exclusivo com hora marcada",
-  hoursWeekday: "Segunda a Sexta: 09h às 19h",
-  hoursSaturday: "Sábado: 09h às 14h",
+  siteUrl: "https://hphone.vercel.app",
+  // Preencha somente após confirmação dos dados oficiais da loja.
+  whatsappNumber: "",
+  instagramHandle: "",
+  instagramUrl: "",
+  addressLine: "",
+  addressDetail: "",
+  hoursWeekday: "",
+  hoursSaturday: "",
   mapsEmbedQuery: "Ribeirao+Preto+SP",
 } as const;
 
-export function buildWhatsAppUrl(message: string): string {
-  return `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+export const HAS_WHATSAPP = /^55\d{10,11}$/.test(STORE_CONFIG.whatsappNumber);
+
+export function buildWhatsAppLink(message: string) {
+  return HAS_WHATSAPP
+    ? {
+        href: `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`,
+        target: "_blank" as const,
+        rel: "noopener noreferrer",
+      }
+    : { href: "#localizacao" };
 }

@@ -17,7 +17,7 @@ export function Reveal({ children, className = "", delayMs = 0 }: RevealProps) {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    if (prefersReducedMotion) {
+    if (prefersReducedMotion || typeof IntersectionObserver === "undefined") {
       setIsVisible(true);
       return;
     }
@@ -43,7 +43,7 @@ export function Reveal({ children, className = "", delayMs = 0 }: RevealProps) {
     <div
       ref={ref}
       style={{ transitionDelay: `${delayMs}ms` }}
-      className={`transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:transform-none ${
+      className={`konnexy-reveal motion-reduce:opacity-100 transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:transform-none ${
         isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
       } ${className}`}
     >

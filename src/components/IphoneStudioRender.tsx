@@ -39,7 +39,7 @@ export function IphoneStudioRender({
         viewBox="0 0 180 260"
         className="relative z-10 h-48 w-auto drop-shadow-[0_22px_28px_rgba(0,0,0,0.85)] transition-transform duration-500 group-hover:scale-[1.03]"
         role="img"
-        aria-label={`${modelName} na cor ${color.name}`}
+        aria-label={`Ilustração de ${modelName} na cor ${color.name}`}
       >
         <defs>
           <linearGradient id={`body-${uid}`} x1="0" y1="0" x2="1" y2="1">

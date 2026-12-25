@@ -47,7 +47,7 @@ export const CATALOG_FILTERS: { id: CatalogCategory; label: string }[] = [
   { id: "linha-17", label: "Linha 17 Pro" },
   { id: "linha-16", label: "Linha 16 / 16 Pro" },
   { id: "linha-15", label: "Linha 15 / 15 Pro" },
-  { id: "seminovos", label: "Seminovos Certificados" },
+  { id: "seminovos", label: "Seminovos" },
 ];
 
 export const IPHONE_MODELS: IphoneModel[] = [
@@ -57,7 +57,7 @@ export const IPHONE_MODELS: IphoneModel[] = [
     subtitle: "Alumínio Unibody • Módulo Pro • Chip A19 Pro",
     category: "linha-17",
     conditionType: "sealed",
-    badge: "Lacrado • Garantia Apple",
+    badge: "Lacrado • A consultar",
     cameraLayout: "pro-triple",
     capacities: ["256GB", "512GB", "1TB"],
     colors: [
@@ -72,7 +72,7 @@ export const IPHONE_MODELS: IphoneModel[] = [
     subtitle: "Titânio Aeroespacial • Tela 6,9\" • Chip A18 Pro",
     category: "linha-16",
     conditionType: "sealed",
-    badge: "Lacrado • Garantia Apple",
+    badge: "Lacrado • A consultar",
     cameraLayout: "pro-triple",
     capacities: ["256GB", "512GB", "1TB"],
     colors: [
@@ -88,7 +88,7 @@ export const IPHONE_MODELS: IphoneModel[] = [
     subtitle: "Titânio Aeroespacial • Tela 6,3\" • Controle da Câmera",
     category: "linha-16",
     conditionType: "sealed",
-    badge: "Lacrado • Garantia Apple",
+    badge: "Lacrado • A consultar",
     cameraLayout: "pro-triple",
     capacities: ["128GB", "256GB", "512GB", "1TB"],
     colors: [
@@ -104,7 +104,7 @@ export const IPHONE_MODELS: IphoneModel[] = [
     subtitle: "Alumínio Aeroespacial • Chip A18 • Botão de Ação",
     category: "linha-16",
     conditionType: "sealed",
-    badge: "Lacrado • Garantia Apple",
+    badge: "Lacrado • A consultar",
     cameraLayout: "vertical-dual",
     capacities: ["128GB", "256GB", "512GB"],
     colors: [
@@ -121,7 +121,7 @@ export const IPHONE_MODELS: IphoneModel[] = [
     subtitle: "Titânio • Zoom Óptico 5x • Chip A17 Pro",
     category: "linha-15",
     conditionType: "sealed",
-    badge: "Lacrado • Garantia Apple",
+    badge: "Lacrado • A consultar",
     cameraLayout: "pro-triple",
     capacities: ["256GB", "512GB", "1TB"],
     colors: [
@@ -137,7 +137,7 @@ export const IPHONE_MODELS: IphoneModel[] = [
     subtitle: "Dynamic Island • Câmera 48MP • USB-C",
     category: "linha-15",
     conditionType: "sealed",
-    badge: "Lacrado • Garantia Apple",
+    badge: "Lacrado • A consultar",
     cameraLayout: "diagonal-dual",
     capacities: ["128GB", "256GB", "512GB"],
     colors: [
@@ -151,10 +151,10 @@ export const IPHONE_MODELS: IphoneModel[] = [
   {
     id: "iphone-15-pro-seminovo",
     name: "iPhone 15 Pro",
-    subtitle: "Revisado em Laboratório • Aparelho Impecável",
+    subtitle: "Condição e revisão a confirmar",
     category: "seminovos",
     conditionType: "certified",
-    badge: "Seminovo • Bateria 95%+",
+    badge: "Seminovo • A consultar",
     cameraLayout: "pro-triple",
     capacities: ["128GB", "256GB", "512GB"],
     colors: [
@@ -166,10 +166,10 @@ export const IPHONE_MODELS: IphoneModel[] = [
   {
     id: "iphone-14-pro-max-seminovo",
     name: "iPhone 14 Pro Max",
-    subtitle: "Tela ProMotion 120Hz • 100% Original",
+    subtitle: "Tela ProMotion 120Hz • Condição a consultar",
     category: "seminovos",
     conditionType: "certified",
-    badge: "Seminovo • Bateria 95%+",
+    badge: "Seminovo • A consultar",
     cameraLayout: "pro-triple",
     capacities: ["128GB", "256GB", "512GB"],
     colors: [
@@ -182,10 +182,10 @@ export const IPHONE_MODELS: IphoneModel[] = [
   {
     id: "iphone-13-seminovo",
     name: "iPhone 13",
-    subtitle: "Procedência Verificada • Checklist Completo",
+    subtitle: "Procedência e bateria a confirmar",
     category: "seminovos",
     conditionType: "certified",
-    badge: "Seminovo • Bateria 95%+",
+    badge: "Seminovo • A consultar",
     cameraLayout: "diagonal-dual",
     capacities: ["128GB", "256GB"],
     colors: [
@@ -199,46 +199,46 @@ export const IPHONE_MODELS: IphoneModel[] = [
 export const REPAIR_SERVICES: RepairService[] = [
   {
     id: "tela-original",
-    title: "Troca de Tela Original",
+    title: "Troca de Tela",
     description:
-      "Substituição com calibração de True Tone, brilho e resposta tátil preservando o padrão de fábrica.",
+      "Avaliação da tela, brilho, resposta tátil e opções de substituição conforme o modelo.",
     iconName: "smartphone",
   },
   {
     id: "bateria",
     title: "Substituição de Bateria",
     description:
-      "Células de alta densidade com vedação renovada e leitura saudável de ciclos para autonomia máxima.",
+      "Avaliação da saúde da bateria, compatibilidade e opções de substituição.",
     iconName: "battery",
   },
   {
     id: "placa",
     title: "Reparo em Placa",
     description:
-      "Microsoldagem avançada sob microscópio para recuperação de Face ID, áudio, carga e curtos.",
+      "Possibilidades de reparo em placa conforme o diagnóstico e a confirmação técnica.",
     iconName: "cpu",
   },
   {
     id: "vidro-laser",
     title: "Vidro Traseiro a Laser",
     description:
-      "Remoção cirúrgica a laser sem abertura invasiva, devolvendo o acabamento intacto ao chassi.",
+      "Avaliação do vidro traseiro e do método de reparo indicado para o modelo.",
     iconName: "sparkles",
   },
   {
     id: "diagnostico",
     title: "Diagnóstico Completo",
     description:
-      "Laudo técnico transparente ponto a ponto antes de qualquer intervenção no seu dispositivo.",
+      "Verificação do aparelho para orientar orçamento e próximos passos.",
     iconName: "activity",
   },
 ];
 
 export const TRUST_SEALS: string[] = [
-  "Peças de Primeira Linha",
-  "Garantia no Serviço",
-  "Atendimento Rápido em Ribeirão Preto",
-  "Transparência Total",
+  "Tipo de peça",
+  "Condições de garantia",
+  "Prazo de atendimento",
+  "Orçamento e condições",
 ];
 
 export const ACCESSORIES: AccessoryItem[] = [
@@ -260,10 +260,10 @@ export const ACCESSORIES: AccessoryItem[] = [
   },
   {
     id: "fontes-originais",
-    title: "Fontes Originais",
+    title: "Fontes e Carregadores",
     category: "Energia Segura",
     description:
-      "Carregadores USB-C Power Delivery homologados para preservar a vida útil da bateria.",
+      "Opções de carregadores USB-C; confira potência e compatibilidade.",
     iconName: "zap",
   },
   {
@@ -287,7 +287,7 @@ export const ACCESSORIES: AccessoryItem[] = [
     title: "AirPods",
     category: "Áudio Espacial",
     description:
-      "Experiência sonora sem fios com cancelamento ativo de ruído e garantia oficial.",
+      "Opções de áudio sem fios; recursos e garantia variam conforme o modelo.",
     iconName: "headphones",
   },
 ];
@@ -295,30 +295,30 @@ export const ACCESSORIES: AccessoryItem[] = [
 export const CREDIBILITY_PILLARS: CredibilityPillar[] = [
   {
     id: "procedencia",
-    title: "Procedência Garantida",
+    title: "Procedência do aparelho",
     description:
-      "Todo aparelho é entregue com Nota Fiscal e histórico de IMEI integralmente verificado para sua tranquilidade.",
+      "Confira nota fiscal, identificação do aparelho e histórico antes de comprar.",
     iconName: "shield-check",
   },
   {
     id: "atendimento",
-    title: "Atendimento Personalizado",
+    title: "Atendimento e orientação",
     description:
-      "Consultoria individual sem filas e com hora marcada em Ribeirão Preto, focada no aparelho ideal para o seu uso.",
+      "Confirme as condições de atendimento em Ribeirão Preto para avaliar o aparelho ideal para seu uso.",
     iconName: "calendar-check",
   },
   {
     id: "upgrade",
-    title: "Upgrade Facilitado",
+    title: "Possibilidade de upgrade",
     description:
-      "Avaliação justa e transparente do seu iPhone usado como parte do pagamento na troca por um modelo superior.",
+      "Consulte se há possibilidade de avaliação de um iPhone usado como parte de uma troca.",
     iconName: "refresh-cw",
   },
   {
     id: "pos-venda",
-    title: "Curadoria & Pós-Venda Local",
+    title: "Pós-venda e suporte",
     description:
-      "Suporte próximo desde a transferência segura dos seus dados até a manutenção futura em laboratório próprio.",
+      "Verifique o suporte disponível, as condições de assistência e o pós-venda.",
     iconName: "award",
   },
 ];

@@ -8,7 +8,7 @@ import {
   type CatalogCategory,
   type IphoneModel,
 } from "@/data/catalog";
-import { buildWhatsAppUrl } from "@/lib/store-config";
+import { HAS_WHATSAPP, buildWhatsAppLink } from "@/lib/store-config";
 import { IphoneStudioRender } from "@/components/IphoneStudioRender";
 import { Reveal } from "@/components/Reveal";
 
@@ -22,7 +22,7 @@ function IphoneShowcaseCard({ model }: { model: IphoneModel }) {
 
   const whatsappMessage = `Olá, H PHONE! Tenho interesse no *${model.name}* (${model.badge}), capacidade *${selectedCapacity}* na cor *${activeColor.name}*. Gostaria de consultar a disponibilidade.`;
 
-  const whatsappUrl = buildWhatsAppUrl(whatsappMessage);
+  const whatsappUrl = buildWhatsAppLink(whatsappMessage);
 
   return (
     <article
@@ -153,13 +153,11 @@ function IphoneShowcaseCard({ model }: { model: IphoneModel }) {
       {/* CTA sem preço / sem carrinho */}
       <div className="mt-6 border-t border-white/[0.06] pt-5">
         <a
-          href={whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+          {...whatsappUrl}
           className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#D4AF37]/45 bg-[#141414] px-5 py-3 text-xs font-semibold tracking-wide text-[#F3E5AB] transition-all duration-300 hover:border-[#D4AF37] hover:bg-gold-gradient hover:text-[#0D0D0D] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
         >
           <MessageCircle className="h-4 w-4" />
-          Consultar Disponibilidade
+          {HAS_WHATSAPP ? "Consultar Disponibilidade" : "Informações de Atendimento"}
         </a>
       </div>
     </article>
@@ -190,9 +188,9 @@ export function VitrineSection() {
                 Escolha o seu próximo iPhone.
               </h2>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
-                Selecione o acabamento e a capacidade desejados para consultar
-                a disponibilidade imediata com nossos consultores em Ribeirão
-                Preto.
+                Selecione o acabamento e a capacidade desejados. Os modelos, as cores
+                e as imagens são ilustrativos; confirme disponibilidade e condições
+                de compra com a loja antes de decidir.
               </p>
             </div>
 
